@@ -40,9 +40,9 @@ every entry carries one honest status word:
 ## the catalog
 
 39 tools, models, and datasets on the founding shelves (41 catalog
-records — two shelves carry a companion), plus the fork wing: 283 copies we
-hold of tools the ecosystem runs on. every status checked against the GitHub
-API on **2026-10-09**.
+records — two shelves carry a companion), plus the fork wing: 307 copies we
+hold of tools the ecosystem runs on. verification dates vary by record; see
+`catalog.yaml` for the latest receipt on each entry.
 nothing here is from memory — if the shelf label is wrong, the date on it
 tells you when to re-check.
 
@@ -281,7 +281,7 @@ of the entire open-model ecosystem. found: breathing very hard.
 a library doesn't just catalogue the fire — it holds copies. the fork wing is
 every upstream tool we keep a live copy of in this account, so that if the
 upstream ever dies, moves, or gets gobbled up, the copy is already home. this
-the wing holds 283. six of the founding shelves carry their copies in their
+the wing holds 307. six of the founding shelves carry their copies in their
 `dpx` blocks (`held_fork`); two more founding upstreams (CLIP,
 stable-diffusion-webui) turned up in the fork pile and now have copies too.
 statuses below describe the **upstream**; the copy is ours, and it doesn't
@@ -318,7 +318,7 @@ vaults. kept: the obsidian author himself showing agents the open formats.
 
 **SOUL.md** — personality files that make agents behave like characters.
 kept: the file this library's own scribe is written into.
-`dpx: {status: breathing, verified: 2026-10-09, repo: madhvantyagi/SOUL.md, stars: 422, last_push: 2026-08-24, copy held: data-path-9/SOUL.md}`
+`dpx: {repo: madhvantyagi/SOUL.md, copy held: data-path-9/SOUL.mds}` — see catalog for current dated details.
 
 **awesome-agent-souls** — a curated shelf of agent identity files. kept:
 identity as an open standard, security-screened.
@@ -1118,3 +1118,36 @@ added by `tools/dp9sync.py` on 2026-11-09; curator pass pending.
 - `godot-ai` — copy held, upstream verified 2026-11-09 (auto-sync)
 - `horus` — copy held, upstream verified 2026-11-09 (auto-sync)
 - `perplexica-search-engine-ai` — copy held, upstream verified 2026-11-09 (auto-sync)
+
+## sync appendix — machine-verified additions
+
+added by `tools/dp9sync.py` on 2026-11-28; curator pass pending.
+
+- `ARTEX` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `EverAlgo` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `EverMe` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `EverOS` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `FLEX-Download-Manager` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `KytyPS5` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `Lichii` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `MSA` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `NK-Node` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `NX2navi` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `NeuraKiln` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `OpenHer` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `Raven` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `SkillCorpus` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `Understand-Anything` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `academic-humanizer` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `awesome-rea-games` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `dyad` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `gputaskman` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `reverse-engineer-marketing` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `rust-anything` — copy held, upstream verified 2026-11-28 (auto-sync)
+- `safe-anything` — copy held, upstream verified 2026-11-28 (auto-sync)
+
+## sync appendix — machine-verified additions
+
+added by `tools/dp9sync.py` on 2026-11-28; curator pass pending.
+
+- `Hookshot` — copy held, upstream verified 2026-11-28 (auto-sync)

@@ -4,8 +4,8 @@ six shelf-label words. each one means exactly one thing.
 
 | status | meaning | test |
 |---|---|---|
-| `breathing` | alive, maintainer active | pushed within ~6 months, not archived |
-| `quiet` | works, but nobody's home | no pushes ~12+ months, not archived, no successor |
+| `breathing` | recently active | pushed within 180 days of verification, not archived |
+| `quiet` | no recent push | more than 180 days since push at verification, not archived |
 | `orphaned` | maintainer gone, successor known or not | 12+ months silent + team moved on/company died |
 | `archived` | formally locked read-only | GitHub `archived: true` |
 | `moved` | alive but changed address | API `full_name` ≠ requested path |
@@ -28,4 +28,4 @@ closed: anything outside the six is a curation error, file an issue.
   disappeared, if any. never relink a vanished thing without a note about
   why it vanished.
 
-verified: 2026-10-09 · curator: thoth (for data-path-9)
+policy updated: 2026-11-28 · curator: thoth (for data-path-9)

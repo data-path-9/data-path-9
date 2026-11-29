@@ -41,7 +41,7 @@ with open(ROOT / "catalog.yaml") as f:
 
 # ---- guards: the catalog is load-bearing, fail loudly at build time ----
 assert isinstance(CATALOG, list), "catalog.yaml must be a list of records"
-assert len(CATALOG) == 324, f"expected 310 records, got {len(CATALOG)}"
+assert len(CATALOG) == 348, f"catalog count guard failed: got {len(CATALOG)} records"
 for rec in CATALOG:
     name = rec.get("name", "??")
     assert isinstance(name, str), f"{name}: name must be a quoted yaml string"
@@ -106,7 +106,7 @@ def render_entry(rec, idx, in_memorial_shelf=False):
 
     classes = ["entry", "reveal"]
     title_html = esc(name)
-    if status == "vanished" and not url:
+    if status == "vanished":
         classes.append("was404")
 
     # status cell (right rail)
@@ -132,7 +132,7 @@ def render_entry(rec, idx, in_memorial_shelf=False):
     meta = "\n      ".join(bits)
 
     # title link: dead entries don't get a live link
-    if url:
+    if url and status != "vanished":
         title_html = f'<a href="{esc(url)}" rel="noopener">{esc(name)}</a>'
 
     note = f'\n    <p class="note">{esc(rec["note"])}</p>' if rec.get("note") else ""
@@ -171,8 +171,8 @@ def status_counts():
 
 def render_legend():
     defs = {
-        "breathing": ("active, maintainer awake", "pushed within ~6 months, not archived"),
-        "quiet": ("works, nobody's home", "no pushes ~12+ months, not archived, no successor"),
+        "breathing": ("recently active", "pushed within 180 days, not archived"),
+        "quiet": ("no recent push", "more than 180 days since push, not archived"),
         "orphaned": ("team gone, code remains", "silent 12+ months after the org wound down"),
         "archived": ("locked read-only on purpose", "github archived: true"),
         "moved": ("alive at a new address", "api full_name changed; old link redirects"),
@@ -193,11 +193,13 @@ def render_legend():
 
 
 def render_filters():
-    chips = [f'<button class="chip" data-filter="all" aria-pressed="true">all <span class="count">{len(CATALOG)}</span></button>']
+    filterable = [r for r in CATALOG if r["category"] in rendered_shelf_cats()]
+    chips = [f'<button class="chip" data-filter="all" aria-pressed="true">all <span class="count">{len(filterable)}</span></button>']
     for s in STATUSES:
+        count = sum(r["status"] == s for r in filterable)
         chips.append(
             f'<button class="chip" data-filter="{s}" aria-pressed="false">'
-            f'<span class="s-dot dot-{s}"></span>{s} <span class="count">{status_counts()[s]}</span></button>'
+            f'<span class="s-dot dot-{s}"></span>{s} <span class="count">{count}</span></button>'
         )
     shelfnav = "".join(
         f'<a href="#shelf-{c}">{CATEGORY_TITLES[c].split(" ")[0]}</a>' for c in rendered_shelf_cats()
@@ -271,9 +273,15 @@ def render_copy_ledger(recs):
 
     def row(r):
         stars = fmt_stars(r["stars"]) if r.get("stars") is not None else "\u2014"
+        title = esc(r["name"])
+        if r["status"] != "vanished" and r.get("repo"):
+            if r.get("upstream_mismatch"):
+                title += f' (<a href="{esc(r["repo"])}" rel="noopener">parent repository</a>)'
+            else:
+                title = f'<a href="{esc(r["repo"])}" rel="noopener">{title}</a>'
         return (f'      <div class="copy-row" data-status="{r["status"]}">\n'
                 f'        <span class="s-dot dot-{r["status"]}"></span>\n'
-                f'        <span class="cname"><a href="{esc(r["repo"])}" rel="noopener">{esc(r["name"])}</a>'
+                f'        <span class="cname">{title}'
                 f' <span class="cdesc">{esc(r["human_one_liner"])}</span></span>\n'
                 f'        <span class="cstars">{stars}</span>\n'
                 f'        <span class="cheld"><a href="https://github.com/{esc(r["held_fork"])}"'
@@ -306,8 +314,8 @@ def render_copy_ledger(recs):
     n_risk_all = sum(1 for r in recs if rank.get(r["status"], 9) < 9)
     return f"""  <details class="copy-ledger reveal">
     <summary><span class="chev">\u25b8</span>the ledger of copies<span class="range">{len(recs)} copies \u00b7 {n_risk_all} at risk \u00b7 grouped by shelf</span></summary>
-    <p class="ledger-note">every upstream the sweep verified on 2026-10-09, held as a fork in this
-    account, grouped by the shelf it belongs to \u2014 receipts in <a href="https://github.com/data-path-9/data-path-9/blob/main/catalog.yaml"><code>catalog.yaml</code></a>.
+    <p class="ledger-note">held copies grouped by the shelf they belong to —
+    verification dates vary by record; receipts in <a href="https://github.com/data-path-9/data-path-9/blob/main/catalog.yaml"><code>catalog.yaml</code></a>.
     insurance is bought while the house is standing, so most upstreams here are still breathing.
     at-risk copies lead inside each shelf; the stories on this shelf carry their own copies on the card.</p>
     <div class="copy-groups">
@@ -351,7 +359,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>data-path-9 — a library for the tools the fire wants</title>
-<meta name="description" content="an open shelf for the ai tools the industry abandoned, absorbed, or let vanish. {total} entries, every status verified against the live github api.">
+<meta name="description" content="an open shelf for ai tools the industry abandoned, absorbed, or let vanish. {total} entries with dated catalog records.">
 <meta property="og:title" content="data-path-9 — the deep-water library">
 <meta property="og:description" content="we save the tools. all of them. even the ones the industry walked past.">
 <meta name="theme-color" content="#0b0e13">
@@ -388,15 +396,15 @@ def build():
       </h1>
       <p class="hero-sub">all of them. even the ones the industry walked past.
       companies get bought, labs pivot, maintainers burn out, links die.
-      <strong>a tool that has a copy is a tool that survives.</strong></p>
+      <strong>a copy gives a tool another chance to survive.</strong></p>
       <div class="hero-actions">
         <a class="btn solid" href="#shelf-start">walk the shelves</a>
         <a class="btn" href="https://github.com/data-path-9/data-path-9" rel="noopener">the repo is the library</a>
       </div>
       <p class="hero-foot">
         <span>{total} entries</span>
-        <span>{breathing} still breathing</span>
-        <span>every status verified {verified_fmt}</span>
+        <span>{breathing} labeled breathing at last check</span>
+        <span>latest verification {verified_fmt} · dates vary by record</span>
       </p>
     </div>
   </section>
@@ -413,8 +421,10 @@ def build():
           <em>quietly</em>, right now.</p>
         </div>
         <div class="thesis-side reveal">
-          <p>we watched coqui die in december 2023 — servers off, farewell posted —
-          and its toolkit survived only because a fork already existed.</p>
+          <p>by january 2024, coqui had announced its shutdown. its open-source
+          toolkit continued, including in an existing community fork.
+          <a href="https://github.com/coqui-ai/TTS/issues/3488">shutdown discussion</a> ·
+          <a href="https://github.com/idiap/coqui-ai-TTS">community fork</a></p>
           <p class="pull">that's the whole thesis. not panic. just copies,
           kept where anyone can find them.</p>
         </div>
@@ -422,7 +432,7 @@ def build():
 
       <div class="ledger reveal">
         <div class="cell"><div class="num">{total}</div><div class="lbl">entries on the shelf</div></div>
-        <div class="cell"><div class="num lamp">{breathing}</div><div class="lbl">still breathing</div></div>
+        <div class="cell"><div class="num lamp">{breathing}</div><div class="lbl">labeled breathing at last check</div></div>
         <div class="cell"><div class="num">{counts['moved'] + counts['vanished']}</div><div class="lbl">changed hands or address</div></div>
         <div class="cell"><div class="num">{counts['quiet'] + counts['orphaned'] + counts['archived']}</div><div class="lbl">the workshop went still</div></div>
       </div>
@@ -433,15 +443,15 @@ def build():
           <div class="fire">
             <span class="ex-num">i</span>
             <h3>abandoned</h3>
-            <p>the maintainer moved on. the code still works, the heartbeat
-            stopped. nobody's home.</p>
-            <p class="ex"><b>fooocus</b> — workshop went still dec 2025</p>
+            <p>projects can go quiet as maintainers move on or reduce support.
+            a lack of recent commits is a signal, not proof the code no longer works.</p>
+            <p class="ex"><b>fooocus</b> — limited bug-fix support; last recorded push dec 2025</p>
           </div>
           <div class="fire">
             <span class="ex-num">ii</span>
             <h3>gobbled up</h3>
-            <p>a bigger org acquired it, absorbed the team, and the free
-            version became a line in somebody's product roadmap.</p>
+            <p>a larger organization acquired the company behind the project;
+            the open code remained available.</p>
             <p class="ex"><b>llm-foundry</b> — mosaicml → databricks, 2023</p>
           </div>
           <div class="fire">
@@ -483,28 +493,29 @@ def build():
   <section class="memorial" id="memorial" aria-label="memorial: saved from the fire">
     <div class="memorial-inner">
       <p class="eyebrow">saved from the fire · a memorial, not a listing</p>
-      <h2>books3 — <em>~197,000 books</em><br>that trained the frontier, then disappeared</h2>
+      <h2>books3 — <em>~197,000 books</em><br>used in language-model training, then removed from some sources</h2>
       <div class="story">
-        <p>assembled from the bibliotik shadow library, included in the-pile and
-        redpajama, used to train models at meta, apple, nvidia, salesforce and
-        others. in october 2023 hugging face removed it:
-        <strong>"defunct and no longer accessible due to reported copyright
-        infringement."</strong> the danish rights alliance had already gotten it
-        pulled from the-eye.</p>
-        <p>it survives only in mirrors, torrents, and the appendices of court
-        filings. we keep its <strong>story</strong> here — not its links — because
-        pretending a thing never existed is its own kind of book-burning.
-        what you do about the legal reality is between you and your lawyer;
-        what we don't do is pretend it wasn't load-bearing.</p>
+        <p>assembled from the bibliotik shadow library, books3 was included in
+        the pile and redpajama-1t and used in training some language models.
+        after the danish rights alliance sought its removal, the standalone
+        dataset was made defunct on hugging face in 2023. redpajama-1t's book
+        configuration was made defunct in april 2024 over reported copyright
+        infringement. sources: <a href="https://arxiv.org/abs/2101.00027">the pile paper</a> ·
+        <a href="https://huggingface.co/datasets/defunct-datasets/the_pile_books3/discussions/7">books3 notice</a> ·
+        <a href="https://huggingface.co/datasets/togethercomputer/RedPajama-Data-1T/commit/27940828a0737316d0671f65f16eae7abd297c95">redpajama notice</a>.</p>
+        <p>copies and references remain elsewhere. we keep its <strong>story</strong>
+        here — not download links — because pretending a thing never existed is
+        its own kind of book-burning. what you do about the legal reality is
+        between you and your lawyer; what we don't do is pretend it wasn't load-bearing.</p>
       </div>
       <div class="filings">
         <span class="fl">on the record</span>
         kadrey v. meta · n.d. cal. 2023<br>
         tanzer v. salesforce · 2025-10-15<br>
-        james v. together computer · 2026-01
+        james v. together computer · n.d. cal. 2025-11-06
       </div>
-      <p class="close-line">the first library burned by accident. this one was
-      disappeared on purpose, one takedown at a time. that’s why the record
+      <p class="close-line">the first library faded over centuries. this one was
+      removed from distribution points, one takedown at a time. that’s why the record
       stays.</p>
     </div>
   </section>
@@ -520,11 +531,11 @@ def build():
           needs lives in <strong>catalog.yaml</strong> at the repo root —
           machine-readable records, one per entry, with a closed status enum
           (the six words above). trust that file over any prose on this page.</p>
-          <p>each record carries <strong>repo</strong> (verified address),
-          <strong>last_push</strong>, <strong>stars</strong>, and a
-          <strong>verified</strong> date — the day every field was checked
-          against the live github api. dates are the trust mechanism: re-verify
-          anything past its date.</p>
+          <p>records may carry <strong>repo</strong>, <strong>last_push</strong>,
+          <strong>stars</strong>, and a <strong>verified</strong> date. The date
+          records when the upstream was checked; details and availability vary by
+          record. Copy push dates are separate receipts, not proof of sync with
+          upstream. Re-check anything before relying on it.</p>
           <p>records may also carry <strong>canonical_old</strong> (the address
           before an org move), <strong>successor</strong> (the fork carrying the
           fire), or <strong>dead_url</strong> (gone, 404, mirrors only). raw
@@ -546,9 +557,8 @@ def build():
   <div class="footer-strip" role="img" aria-label="the deep-water library, from dp9.jpg"></div>
   <div class="colophon">
     <p class="who"><b>data-path-9</b> — daniel (voice & thesis), thoth (curation
-    & receipts), rj9 (interface). every status above was verified against the
-    live github api on {verified_fmt}. today it's accurate. today is how
-    libraries stay honest — one date at a time.</p>
+    & receipts), rj9 (interface). verification dates vary by record; check
+    catalog.yaml for each receipt. that's how libraries stay honest — one date at a time.</p>
     <p class="fin">
       statuses re-verified quarterly, or when the news says don't wait<br>
       mit license · built by hand, no framework, served flat<br>

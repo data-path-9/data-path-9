@@ -193,13 +193,13 @@ def pass_census(records, text, readme, btext, report, dry, vanish_ok):
     account = fork_census()
     # forks join to records through held_fork (data-path-9/<fork>), not record
     # names — record names follow upstream identity, forks can be renamed
-    # vanished records: fork gone by design (upstream died, copy detached or
-    # deleted) — never flag them as removed; a re-created same-name fork is
-    # new business and gets a fresh record
-    held = {r["held_fork"].split("/", 1)[1] for r in records
-            if r.get("held_fork") and r["status"] != "vanished"}
+    # Vanished records still claim their held fork identity if it survives.
+    # Their missing forks are exempt from removed-copy warnings.
+    held = {r["held_fork"].split("/", 1)[1] for r in records if r.get("held_fork")}
+    held_live = {r["held_fork"].split("/", 1)[1] for r in records
+                 if r.get("held_fork") and r["status"] != "vanished"}
     new_names = sorted(set(account) - held)
-    removed = sorted(held - set(account))
+    removed = sorted(held_live - set(account))
     if removed:
         report.append(f"!! {len(removed)} catalog copies no longer in the account "
                       f"(curator review, nothing edited): {', '.join(removed)}")
@@ -277,7 +277,7 @@ def pass_verify(records, text, report, dry, vanish_ok, only=None):
             changes["canonical_old"] = r["repo"]
             changes["repo"] = f"https://github.com/{live}"
             new_status = "moved"
-        if new_status != r["status"]:
+        if r["status"] not in {"moved", "orphaned"} and new_status != r["status"]:
             changes["status"] = new_status
         if up.get("stargazers_count") != r.get("stars"):
             changes["stars"] = up.get("stargazers_count", 0)
@@ -319,13 +319,17 @@ def git(*args):
 
 
 def commit_all(summary):
-    r = git("add", "catalog.yaml", "README.md", "docs/index.html", "tools/build.py")
+    paths = ("catalog.yaml", "README.md", "docs/index.html", "tools/build.py")
+    r = git("add", "--", *paths)
     if r.returncode != 0:
         sys.exit(f"dp9sync: git add failed:\n{r.stderr}")
-    if not git("status", "--porcelain").stdout.strip():
+    r = git("diff", "--cached", "--quiet", "--", *paths)
+    if r.returncode == 0:
         print("dp9sync: nothing to commit")
         return
-    r = git("commit", "-m", summary)
+    if r.returncode != 1:
+        sys.exit(f"dp9sync: git diff failed:\n{r.stderr}")
+    r = git("commit", "-m", summary, "--only", "--", *paths)
     if r.returncode != 0:
         sys.exit(f"dp9sync: git commit failed:\n{r.stderr}")
     print(f"dp9sync: committed — {summary}")
@@ -369,7 +373,12 @@ def main():
             README_PATH.write_text(new_readme)
             if new_btext != btext:
                 BUILD.write_text(new_btext)
-            yaml.safe_load(CAT_PATH.read_text())  # must still parse
+            try:
+                yaml.safe_load(CAT_PATH.read_text())  # must still parse
+            except yaml.YAMLError as exc:
+                for path, content in saved.items():
+                    Path(path).write_text(content)
+                sys.exit(f"dp9sync: YAML parse FAILED, edits rolled back:\n{exc}")
             run_build_or_rollback(saved)
             if not args.no_commit:
                 n_records = len(yaml.safe_load(new_text))

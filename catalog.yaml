@@ -20,18 +20,18 @@
   status: quiet
   repo: https://github.com/CompVis/stable-diffusion
   last_push: '2024-06-18'
-  stars: 73480
-  verified: '2026-10-09'
+  stars: 73615
+  verified: '2026-11-28'
 
 - name: stable-diffusion-webui
   category: text-to-image
   human_one_liner: AUTOMATIC1111's UI that put diffusion on every gamer GPU
   why_saved: the single most-used open AI interface ever built
-  status: breathing
+  status: quiet
   repo: https://github.com/AUTOMATIC1111/stable-diffusion-webui
   last_push: '2026-03-02'
-  stars: 165032
-  verified: '2026-10-09'
+  stars: 165404
+  verified: '2026-11-28'
 
 - name: Fooocus
   category: text-to-image
@@ -61,11 +61,11 @@
   category: text-to-image
   human_one_liner: taught machines to see like prompts
   why_saved: scoring backbone of nearly all generative image tooling
-  status: breathing
+  status: quiet
   repo: https://github.com/openai/CLIP
   last_push: '2026-03-25'
-  stars: 34432
-  verified: '2026-10-09'
+  stars: 34676
+  verified: '2026-11-28'
 
 - name: llama.cpp
   category: local-inference
@@ -179,11 +179,11 @@
   category: fine-tuning
   human_one_liner: the whole thing in ~300 lines of code
   why_saved: cleanest teaching artifact for what training actually is
-  status: breathing
+  status: quiet
   repo: https://github.com/karpathy/nanoGPT
   last_push: '2025-11-12'
-  stars: 63671
-  verified: '2026-10-09'
+  stars: 65175
+  verified: '2026-11-28'
 
 - name: gpt-neox
   category: fine-tuning
@@ -199,11 +199,11 @@
   category: fine-tuning
   human_one_liner: mosaicml's training stack, home of the MPT family
   why_saved: textbook acquisition-absorption case; org quiet post-databricks
-  status: breathing
+  status: archived
   repo: https://github.com/mosaicml/llm-foundry
   last_push: '2026-03-25'
-  stars: 4453
-  verified: '2026-10-09'
+  stars: 4462
+  verified: '2026-11-28'
 
 - name: mpt-7b
   category: fine-tuning
@@ -216,8 +216,8 @@
 
 - name: Open-Assistant
   category: chat-agents
-  human_one_liner: 600k+ human-written messages across 35+ languages
-  why_saved: largest crowd-sourced open chat dataset of its era
+  human_one_liner: OASST1 has 161,443 messages in 35 languages and 461,292 quality ratings
+  why_saved: a major crowd-sourced open chat dataset
   status: orphaned
   repo: https://github.com/LAION-AI/Open-Assistant
   last_push: '2024-08-17'
@@ -227,7 +227,7 @@
 - name: FastChat
   category: chat-agents
   human_one_liner: vicuna's training platform and the chatbot arena machinery
-  why_saved: evaluation infrastructure behind the first open-model leaderboard
+  why_saved: evaluation infrastructure behind an early open-model leaderboard
   status: breathing
   repo: https://github.com/lm-sys/FastChat
   last_push: '2026-05-01'
@@ -276,7 +276,7 @@
 
 - name: faster-whisper
   category: speech
-  human_one_liner: whisper at 4x speed, half the memory
+  human_one_liner: whisper transcription with up to 4x speed and lower memory use in reported benchmarks
   why_saved: production STT standard
   status: breathing
   repo: https://github.com/SYSTRAN/faster-whisper
@@ -330,7 +330,7 @@
 - name: bark
   category: speech
   human_one_liner: laughing, sighing, music — from plain text prompts
-  why_saved: first mainstream expressive generative audio
+  why_saved: a widely known expressive generative audio model
   status: quiet
   repo: https://github.com/suno-ai/bark
   last_push: '2024-08-19'
@@ -341,16 +341,16 @@
   category: speech
   human_one_liner: meta's music and audio generation library (musicgen)
   why_saved: open reference implementation of music generation
-  status: breathing
+  status: quiet
   repo: https://github.com/facebookresearch/audiocraft
   last_push: '2026-03-03'
-  stars: 23670
-  verified: '2026-10-09'
+  stars: 23984
+  verified: '2026-11-28'
 
 - name: jukebox
   category: speech
-  human_one_liner: openai's 2020 neural jukebox — the first 'it can make music'
-  why_saved: origin artifact of the music-gen field
+  human_one_liner: openai's 2020 neural audio and music generator
+  why_saved: an influential music-generation artifact
   status: archived
   repo: https://github.com/openai/jukebox
   last_push: '2024-06-19'
@@ -395,7 +395,7 @@
   repo: https://github.com/togethercomputer/RedPajama-Data
   last_push: '2026-06-03'
   stars: 4992
-  note: books3 subset removed oct 2023 after copyright complaints
+  note: redpajama-1t's book configuration made defunct in april 2024 after reported copyright concerns
   verified: '2026-10-09'
 
 - name: fastText
@@ -424,11 +424,11 @@
   category: nlp-classics
   human_one_liner: spotify's code that made 'find me more like this' scale
   why_saved: foundational approximate-nearest-neighbor implementation
-  status: breathing
+  status: quiet
   repo: https://github.com/spotify/annoy
   last_push: '2025-10-29'
-  stars: 14313
-  verified: '2026-10-09'
+  stars: 14341
+  verified: '2026-11-28'
 
 - name: transformers
   category: nlp-classics
@@ -570,7 +570,7 @@
   stars: 1308
   held_fork: data-path-9/hermes-ecosystem
   verified: '2026-10-09'
-  held_fork_push: '2026-11-09'
+  held_fork_push: '2026-11-28'
 
 - name: time-gap
   category: fork-wing
@@ -1553,16 +1553,16 @@
 
 - name: awesome-hermes-agent
   category: fork-wing
-  human_one_liner: kling 4 API and Kling 4.0 API SDK and examples, with Kling 4 Flash API and Kling 4.0
-    Flash API availability tracking for MuAPI.
+  human_one_liner: held copy describes Hermes resources; GitHub currently identifies its parent as a Kling API project
   why_saved: upstream breathing as of 2026-10-09; the copy is insurance, not rescue
   status: breathing
   repo: https://github.com/Anil-matcha/Kling-4.0-Flash-API
-  last_push: '2026-09-29'
-  stars: 57
+  upstream_mismatch: true
+  last_push: '2026-10-22'
+  stars: 59
   held_fork: data-path-9/awesome-hermes-agent
   copy_shelf: chat-agents
-  verified: '2026-10-09'
+  verified: '2026-11-28'
   held_fork_push: '2026-10-10'
 
 - name: engraphis
@@ -2059,7 +2059,7 @@
   held_fork: data-path-9/claude-code-ultimate-guide
   copy_shelf: chat-agents
   verified: '2026-10-09'
-  held_fork_push: '2026-11-08'
+  held_fork_push: '2026-11-28'
 
 - name: agency-agents
   category: fork-wing
@@ -2678,7 +2678,7 @@
   held_fork: data-path-9/Anthropic-Cybersecurity-Skills
   copy_shelf: chat-agents
   verified: '2026-10-09'
-  held_fork_push: '2026-11-09'
+  held_fork_push: '2026-11-23'
 
 - name: collab-public
   category: fork-wing
@@ -3043,10 +3043,10 @@
   status: quiet
   repo: https://github.com/openai/CLIP
   last_push: '2026-03-25'
-  stars: 34432
+  stars: 34676
   held_fork: data-path-9/CLIP
   copy_shelf: text-to-image
-  verified: '2026-10-09'
+  verified: '2026-11-28'
   held_fork_push: '2026-03-25'
 
 - name: hermes-facebook-skill
@@ -3114,10 +3114,10 @@
   status: quiet
   repo: https://github.com/AUTOMATIC1111/stable-diffusion-webui
   last_push: '2026-03-02'
-  stars: 165034
+  stars: 165404
   held_fork: data-path-9/stable-diffusion-webui
   copy_shelf: text-to-image
-  verified: '2026-10-09'
+  verified: '2026-11-28'
   held_fork_push: '2026-03-02'
 
 - name: prompt-eng-interactive-tutorial
@@ -3391,10 +3391,10 @@
   status: orphaned
   repo: https://github.com/CompVis/stable-diffusion
   last_push: '2024-06-18'
-  stars: 73481
+  stars: 73615
   held_fork: data-path-9/stable-diffusion
   copy_shelf: text-to-image
-  verified: '2026-10-09'
+  verified: '2026-11-28'
   held_fork_push: '2024-06-18'
 
 - name: lollms_proxy_server
@@ -4035,6 +4035,7 @@
   stars: 6165
   held_fork: data-path-9/SWE-bench
   verified: '2026-11-09'
+  held_fork_push: '2026-09-18'
 - name: VibeVoice
   category: fork-wing
   human_one_liner: Open-Source Frontier Voice AI
@@ -4045,6 +4046,7 @@
   stars: 56887
   held_fork: data-path-9/VibeVoice
   verified: '2026-11-09'
+  held_fork_push: '2026-10-08'
 - name: agent-self-evolution
   category: fork-wing
   human_one_liner: ⚒ Evolutionary self-improvement for Agents — optimize skills, prompts, and code using DSPy + GEPA
@@ -4055,6 +4057,7 @@
   stars: 16
   held_fork: data-path-9/agent-self-evolution
   verified: '2026-11-09'
+  held_fork_push: '2026-09-01'
 - name: ai-game
   category: fork-wing
   human_one_liner: Autonomous Agentic Game Studio Harness & Observability Platform
@@ -4065,6 +4068,7 @@
   stars: 11
   held_fork: data-path-9/ai-game
   verified: '2026-11-09'
+  held_fork_push: '2026-11-05'
 - name: godot-ai
   category: fork-wing
   human_one_liner: Production-grade MCP server and AI tools for the Godot engine. A Snap to install. Totally free and fun.
@@ -4075,6 +4079,7 @@
   stars: 3469
   held_fork: data-path-9/godot-ai
   verified: '2026-11-09'
+  held_fork_push: '2026-11-04'
 - name: horus
   category: fork-wing
   human_one_liner: Run Claude Code, Codex, and OpenCode on Android in a real Alpine Linux workspace. No root or Termux required.
@@ -4085,6 +4090,7 @@
   stars: 120
   held_fork: data-path-9/horus
   verified: '2026-11-09'
+  held_fork_push: '2026-11-07'
 - name: perplexica-search-engine-ai
   category: fork-wing
   human_one_liner: Perplexica is an AI-powered search engine. It is an Open source alternative to Perplexity AI
@@ -4095,4 +4101,268 @@
   stars: 517
   held_fork: data-path-9/perplexica-search-engine-ai
   verified: '2026-11-09'
+  held_fork_push: '2026-09-27'
+- name: ARTEX
+  category: fork-wing
+  human_one_liner: "Actively maintained ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0."
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/BaaRai/ARTEX
+  last_push: '2026-11-28'
+  stars: 24784
+  held_fork: data-path-9/ARTEX
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-21'
+- name: EverAlgo
+  category: fork-wing
+  human_one_liner: EverAlgo is the algorithm library behind EverMind's memory system — stateless, storage-free, focused on extraction and ranking only. Orchestration, persistence, and routing live upstream in evermem.
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/EverMind-AI/EverAlgo
+  last_push: '2026-11-20'
+  stars: 34
+  held_fork: data-path-9/EverAlgo
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-10'
+- name: EverMe
+  category: fork-wing
+  human_one_liner: Open-source CLI and Agent plugin suite for EverMe — cross-device, cross-Agent personal memory for AI Agents.
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/EverMind-AI/EverMe
+  last_push: '2026-11-27'
+  stars: 83
+  held_fork: data-path-9/EverMe
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-06'
+- name: EverOS
+  category: fork-wing
+  human_one_liner: "One portable memory layer for every AI agent: local-first, Markdown-native, user-owned, and self-evolving across apps, tools, and workflows."
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/EverMind-AI/EverOS
+  last_push: '2026-11-28'
+  stars: 14020
+  held_fork: data-path-9/EverOS
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-09'
+- name: FLEX-Download-Manager
+  category: fork-wing
+  human_one_liner: A modern download manager built with C++ and Qt Widgets
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/Osama96gi/FLEX-Download-Manager
+  last_push: '2026-11-18'
+  stars: 124
+  held_fork: data-path-9/FLEX-Download-Manager
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-01'
+- name: KytyPS5
+  category: fork-wing
+  human_one_liner: PlayStation 5 translation layer for Windows, Linux and macOS
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/KytyPS5/KytyPS5
+  last_push: '2026-11-26'
+  stars: 12923
+  held_fork: data-path-9/KytyPS5
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-11'
+- name: Lichii
+  category: fork-wing
+  human_one_liner: VERY experimental Nintendo Switch 2 emulator
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/zortos293/Lichii
+  last_push: '2026-11-29'
+  stars: 10407
+  held_fork: data-path-9/Lichii
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-12'
+- name: MSA
+  category: fork-wing
+  human_one_liner: Memory Sparse Attention - A scalable, end-to-end trainable latent-memory framework for 100M-token contexts.
+  why_saved: upstream quiet as of 2026-11-28; the copy is insurance, not rescue
+  status: quiet
+  repo: https://github.com/EverMind-AI/MSA
+  last_push: '2026-05-06'
+  stars: 3521
+  held_fork: data-path-9/MSA
+  verified: '2026-11-28'
+  held_fork_push: '2026-05-06'
+- name: NK-Node
+  category: fork-wing
+  human_one_liner: A lightweight remote LLM inference provider for NeuraKiln, built around llama.cpp, Strata, and llama-swap with automatic pairing, persistent configuration, model management, and streamlined dedicated inference-PC administration.
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/ToolshedMediaLab/NK-Node
+  last_push: '2026-11-09'
+  stars: 0
+  held_fork: data-path-9/NK-Node
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-09'
+- name: NX2navi
+  category: fork-wing
+  human_one_liner: copy of tangerineturtle1/NX2navi — upstream kept the story thin
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/tangerineturtle1/NX2navi
+  last_push: '2026-11-16'
+  stars: 4361
+  held_fork: data-path-9/NX2navi
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-12'
+- name: NeuraKiln
+  category: fork-wing
+  human_one_liner: "NeuraKiln: A local-first, NVIDIA-focused AI workstation for media restoration, LLMs, diffusion & 3D."
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/ToolshedMediaLab/NeuraKiln
+  last_push: '2026-11-14'
+  stars: 6
+  held_fork: data-path-9/NeuraKiln
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-09'
+- name: OpenHer
+  category: fork-wing
+  human_one_liner: Build AI that feels. Open-source persona engine — personality emerges from neural drives, not prompts. Inspired by Her.
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/kellyvv/OpenHer
+  last_push: '2026-06-27'
+  stars: 289
+  held_fork: data-path-9/OpenHer
+  verified: '2026-11-28'
+  held_fork_push: '2026-06-27'
+- name: Raven
+  category: fork-wing
+  human_one_liner: "The Harness of Harnesses \u2022 Super Agent: a trusted, persistent, self-evolving multi-agent ecosystem for all-domain collaboration."
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/EverMind-AI/Raven
+  last_push: '2026-11-29'
+  stars: 6356
+  held_fork: data-path-9/Raven
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-10'
+- name: SkillCorpus
+  category: fork-wing
+  human_one_liner: Open-source infrastructure that turns scattered SKILL.md files into curated, retrieval-ready agent-skill corpora—with retrieval and evaluation tooling included.
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/EverMind-AI/SkillCorpus
+  last_push: '2026-11-26'
+  stars: 708
+  held_fork: data-path-9/SkillCorpus
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-09'
+- name: Understand-Anything
+  category: fork-wing
+  human_one_liner: Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/Egonex-AI/Understand-Anything
+  last_push: '2026-11-25'
+  stars: 94835
+  held_fork: data-path-9/Understand-Anything
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-18'
+- name: academic-humanizer
+  category: fork-wing
+  human_one_liner: Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly voice and tying claims to evidence. A skill for Claude Code, Codex, and MorphMind.
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/AIScientists-Dev/academic-humanizer
+  last_push: '2026-07-03'
+  stars: 6628
+  held_fork: data-path-9/academic-humanizer
+  verified: '2026-11-28'
+  held_fork_push: '2026-07-03'
+- name: awesome-rea-games
+  category: fork-wing
+  human_one_liner: A collection of game decompilations, recompilations, demos, ports
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/HaozheH3/awesome-rea-games
+  last_push: '2026-10-16'
+  stars: 73
+  held_fork: data-path-9/awesome-rea-games
+  verified: '2026-11-28'
+  held_fork_push: '2026-10-16'
+- name: dyad
+  category: fork-wing
+  human_one_liner: Local, open-source AI app builder for power users ✨ v0 / Lovable / Replit / Bolt alternative 🌟 Star if you like it!
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/dyad-sh/dyad
+  last_push: '2026-11-24'
+  stars: 22479
+  held_fork: data-path-9/dyad
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-21'
+- name: gputaskman
+  category: fork-wing
+  human_one_liner: "A GPU task manager for Windows, Linux, and WSL: per-process VRAM, GPU activity, and LLM model/KV-cache insights for NVIDIA, AMD, and Intel GPUs (plus Huawei Ascend on Linux)."
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/shanselman/gputaskman
+  last_push: '2026-11-27'
+  stars: 3909
+  held_fork: data-path-9/gputaskman
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-11'
+- name: reverse-engineer-marketing
+  category: fork-wing
+  human_one_liner: "Paste a link, get the whole marketing machine behind it: paid ads, organic social, SEO, Reddit, founders, funnel \u2014 evidence-cited. CLI, MCP server and a local web app that uses your Claude Code or Codex plan."
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/dansugc/reverse-engineer-marketing
+  last_push: '2026-10-18'
+  stars: 1221
+  held_fork: data-path-9/reverse-engineer-marketing
+  verified: '2026-11-28'
+  held_fork_push: '2026-10-18'
+- name: rust-anything
+  category: fork-wing
+  human_one_liner: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/erkamyaman/rust-anything
+  last_push: '2026-11-29'
+  stars: 11201
+  held_fork: data-path-9/rust-anything
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-19'
+- name: safe-anything
+  category: fork-wing
+  human_one_liner: "Find the holes before someone else does. A fast, 100% Rust vulnerability scanner: XSS, SQL injection, leaked secrets, dependency CVEs and AI agent setups."
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/erkamyaman/safe-anything
+  last_push: '2026-11-28'
+  stars: 856
+  held_fork: data-path-9/safe-anything
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-23'
+
+- name: Hookshot-bak
+  category: fork-wing
+  human_one_liner: Older copy of the native recompilation of the Switch 2 Ocarina of Time remake
+  why_saved: upstream address unavailable; this older copy is preserved separately from the new fork
+  status: vanished
+  dead_url: https://github.com/NotRexed/Hookshot
+  held_fork: data-path-9/Hookshot-bak
+  held_fork_push: '2026-11-29'
+  verified: '2026-11-28'
+- name: Hookshot
+  category: fork-wing
+  human_one_liner: Hookshot Is A Native PC Recompilation Of The Switch 2 Ocarina Of Time Remake
+  why_saved: upstream breathing as of 2026-11-28; the copy is insurance, not rescue
+  status: breathing
+  repo: https://github.com/ItsNotRexed/Hookshot
+  last_push: '2026-11-27'
+  stars: 784
+  held_fork: data-path-9/Hookshot
+  verified: '2026-11-28'
+  held_fork_push: '2026-11-27'
 
